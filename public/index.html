@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PeerConnect</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="design.css" />
+  <style>
+    body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #121212;
+  color: #fff;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #1f1f1f;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  flex-wrap: wrap;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+}
+
+.app-title {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.meeting-info {
+  font-size: 1rem;
+  color: #bbb;
+  margin-top: 5px;
+}
+
+.header-actions button {
+  padding: 8px 15px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #4caf50;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.header-actions button:hover {
+  background-color: #45a047;
+}
+
+/* Video Grid */
+#grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 12px;
+  height: calc(100vh - 140px);
+  overflow-y: auto;
+  background-color: #121212;
+}
+
+.tile-container {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  transition: transform 0.3s ease;
+}
+
+.tile-container:hover {
+  transform: scale(1.02);
+}
+
+video.tile {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  object-fit: cover;
+  background-color: black;
+}
+
+#video {
+  border: 2px solid #4caf50; /* highlight local video */
+}
+
+.participant-name {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.active-speaker {
+  border: 3px solid #4caf50;
+  box-shadow: 0 0 15px #4caf50;
+}
+
+/* Footer Controls */
+footer {
+  position: fixed;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  z-index: 1000;
+}
+
+.control-btn {
+  background-color: #2c2c2c;
+  border: none;
+  padding: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.control-btn i {
+  color: #fff;
+  width: 24px;
+  height: 24px;
+}
+
+.control-btn:hover {
+  background-color: #4caf50;
+}
+
+.control-btn.end {
+  background-color: #e53935;
+}
+
+.control-btn.end:hover {
+  background-color: #d32f2f;
+}
+
+h5 {
+  margin: 5px;
+  font-size: 0.8rem;
+  color: #888;
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .participant-name {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+  }
+
+  .control-btn {
+    padding: 10px;
+  }
+
+  .control-btn i {
+    width: 20px;
+    height: 20px;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .meeting-info {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  #grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .participant-name {
+    font-size: 0.7rem;
+    padding: 2px 5px;
+  }
+}
+
+  </style>
+
+  <!-- Socket.IO -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Client script -->
+  <script src="client.js" defer></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header>
+    <div class="logo-area">
+      <img src="peerconnect-logo.png" alt="PeerConnect Logo" class="logo" />
+      <h1 class="app-title">PeerConnect</h1>
+    </div>
+    <div class="meeting-info">Meeting ID: 123-456-789</div>
+    <div class="header-actions">
+      <button id="join" class="primary-btn">Join Meeting</button>
+    </div>
+  </header>
+
+  <main id="grid">
+    <div class="tile-container">
+      <video id="video" muted autoplay playsinline class="tile"></video>
+      <div class="participant-name">You</div>
+    </div>
+  </main>
+
+  <footer>
+    <button class="control-btn" id="mute"><i data-lucide="mic"></i></button>
+    <button class="control-btn" id="video-toggle"><i data-lucide="video"></i></button>
+    <button class="control-btn" id="share"><i data-lucide="screen-share"></i></button>
+    <button class="control-btn end" id="leave"><i data-lucide="phone-off"></i></button>
+  </footer>
+
+  <h5>Powered by Brain Mentors</h5>
+
+  <script>
+    lucide.createIcons();
+
+    // 🔊 Example of detecting active speaker locally
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+      const audioCtx = new AudioContext();
+      const analyser = audioCtx.createAnalyser();
+      const source = audioCtx.createMediaStreamSource(stream);
+      source.connect(analyser);
+      const data = new Uint8Array(analyser.frequencyBinCount);
+
+      function checkSpeaking() {
+        analyser.getByteFrequencyData(data);
+        const volume = data.reduce((a,b) => a+b) / data.length;
+        const localVideo = document.getElementById("video");
+        if(volume > 20) {
+          localVideo.classList.add("active-speaker");
+        } else {
+          localVideo.classList.remove("active-speaker");
+        }
+        requestAnimationFrame(checkSpeaking);
+      }
+      checkSpeaking();
+    });
+  </script>
+</body>
+</html>

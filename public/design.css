@@ -1,0 +1,109 @@
+/* --- Control Bar --- */
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.controls {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+/* Buttons style */
+.control-btn {
+  background: #3c4043; /* dark gray like Meet */
+  border: none;
+  border-radius: 50%;
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.control-btn:hover {
+  background: #5f6368;
+}
+
+.control-btn i {
+  width: 22px;
+  height: 22px;
+  stroke: white;
+  stroke-width: 2.5;
+}
+
+/* End Call button */
+.control-btn.end {
+  background: #ea4335; /* Google red */
+}
+
+.control-btn.end:hover {
+  background: #d93025;
+}
+
+/* Join button */
+.primary-btn {
+  background: #1a73e8; /* Google blue */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.primary-btn:hover {
+  background: #155ab6;
+}
+.app-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin: 0;
+  color: #1a73e8; /* blue accent */
+}
+/* --- Header Layout --- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  /* background: #202124; */
+  color: white;
+}
+
+/* Left logo + title */
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  height: 54px;
+  width: auto;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin: 0;
+  color: #073f92;
+}
+
+/* Right side button */
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+.meeting-info {
+  font-size: 14px;
+  color: #424344;
+  font-weight: 1000;
+}
